@@ -23,6 +23,7 @@ export default defineConfig({
     ],
   },
   build: {
+    copyPublicDir: false,
     outDir: 'out/assets',
     emptyOutDir: false,
     rollupOptions: {

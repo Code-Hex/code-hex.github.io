@@ -39,7 +39,7 @@ const IndexPage = () => {
           },
         ].map((v) => (
           <li key={v.title} className="underline">
-            <a href={`/tools${v.href}`}>{v.title}</a>
+            <a href={`/tools${v.href}/`}>{v.title}</a>
           </li>
         ))}
       </ul>

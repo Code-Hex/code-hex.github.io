@@ -22,6 +22,7 @@ export default defineConfig({
     ],
   },
   build: {
+    copyPublicDir: false,
     target: 'node20',
     outDir: 'dist-ssg',
     emptyOutDir: true,

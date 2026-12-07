@@ -1,1 +1,45 @@
-{"dependencies":{"@headlessui/react":"^2.1.10","@heroicons/react":"^1.0.6","clipboard":"^2.0.11","fuse.js":"^6.5.3","hono":"^4.6.14","react":"^18.3.1","react-dom":"^18.3.1","react-dropzone":"^14.2.9","styled-jsx":"^5.1.6"},"devDependencies":{"@types/gtag.js":"^0.0.8","@types/node":"^22.7.5","@types/react":"^18.3.11","@types/react-dom":"^18.3.1","@typescript-eslint/eslint-plugin":"^8.9.0","@typescript-eslint/parser":"^8.9.0","@vitejs/plugin-react":"^4.3.4","autoprefixer":"^10.4.20","eslint":"^8.57.1","eslint-config-prettier":"^9.1.0","eslint-plugin-react":"^7.37.2","eslint-plugin-react-hooks":"^4.6.2","postcss":"^8.4.47","prettier":"^3.3.3","tailwindcss":"^3.4.13","typescript":"^5.6.3","vite":"^5.4.11"},"name":"blog","private":true,"scripts":{"build":"npm run build:client && npm run build:ssg && node dist-ssg/main.js","build:client":"vite build","build:ssg":"vite build --config vite.ssg.config.ts --ssr ssg/app.tsx","format":"prettier . --write","lint":"eslint . --ext .ts,.tsx","lint-fix":"eslint . --ext .ts,.tsx --fix","typecheck":"tsc --noEmit"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "@headlessui/react": "^2.1.10",
+    "@heroicons/react": "^1.0.6",
+    "clipboard": "^2.0.11",
+    "fuse.js": "^6.5.3",
+    "hono": "^4.6.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-dropzone": "^14.2.9",
+    "styled-jsx": "^5.1.6"
+  },
+  "devDependencies": {
+    "@types/gtag.js": "^0.0.8",
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.9.0",
+    "@typescript-eslint/parser": "^8.9.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "postcss": "^8.4.47",
+    "prettier": "^3.3.3",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "name": "blog",
+  "private": true,
+  "scripts": {
+    "build": "rm -rf out dist-ssg && npm run build:client && npm run build:ssg && node dist-ssg/main.js",
+    "build:client": "vite build",
+    "build:ssg": "vite build --config vite.ssg.config.ts --ssr ssg/app.tsx",
+    "format": "prettier . --write",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint-fix": "eslint . --ext .ts,.tsx --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

@@ -221,7 +221,15 @@ export const ToolsContentLayout: FC<{
 
 const ToolsFooter: FC<{ mainTitle: string }> = ({ mainTitle }) => {
   const subTitle = 'Server-independent web tools powered by Web Standard APIs.';
-  const year = useMemo(() => new Date().getFullYear(), []);
+  // Use the build year embedded by the SSG shell for the first render so the
+  // hydrated markup matches the server-rendered one.
+  const year = useMemo(
+    () =>
+      typeof window !== 'undefined' && window.__BUILD_YEAR__
+        ? window.__BUILD_YEAR__
+        : new Date().getFullYear(),
+    [],
+  );
   return (
     <footer className="border-t border-slate-600 text-slate-300 mt-6">
       <div className="px-4 py-6 flex flex-col space-y-2">

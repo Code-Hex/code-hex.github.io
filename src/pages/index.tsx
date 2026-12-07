@@ -56,19 +56,19 @@ export default function Home() {
         <ul className="page-list list-disc pl-8">
           {[
             {
-              href: '/unknown',
+              href: '/unknown/',
               title: 'My Unknown List',
             },
             {
-              href: '/gcp_predefined_roles',
+              href: '/gcp_predefined_roles/',
               title: 'GCP Predefined Roles Finder',
             },
             {
-              href: '/tools',
+              href: '/tools/',
               title: 'Serverless Tools',
             },
             {
-              href: '/stylish',
+              href: '/stylish/',
               title: 'My Stylish Page （工事中）',
             },
           ].map((v, i) => (

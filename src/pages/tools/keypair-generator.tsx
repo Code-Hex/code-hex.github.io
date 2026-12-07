@@ -7,7 +7,7 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { SuspenseReader, wrap4Suspense } from 'src/hooks/suspense';
+import { SuspenseReader, lazy4Suspense, wrap4Suspense } from 'src/hooks/suspense';
 import {
   ToolsCard,
   ToolsContentLayout,
@@ -241,7 +241,7 @@ const GenerateRSAKeyContent = () => {
     ExportFormats[0],
   );
 
-  const keyPairReader = wrap4Suspense(
+  const keyPairReader = lazy4Suspense(() =>
     generateRSAKeyPair({
       name: algorithm.value,
       hash: hashAlgorithm.value,
@@ -345,7 +345,7 @@ const GenerateEcKeyContent = () => {
     ExportFormats[0],
   );
 
-  const keyPairReader = wrap4Suspense(
+  const keyPairReader = lazy4Suspense(() =>
     generateECKeyPair({
       name: algorithm.value,
       namedCurve: ellipticCurve.value,

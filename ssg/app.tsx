@@ -10,11 +10,12 @@ import { Hono } from 'hono';
 import { toSSG, type FileSystemModule } from 'hono/ssg';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
+import { StyleRegistry, createStyleRegistry } from 'styled-jsx';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { routes, type RouteDef } from '../src/routes';
-import { gaId } from '../src/lib/gtag';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outDir = path.join(root, 'out');
@@ -36,15 +37,20 @@ const FAVICON_LINKS = `
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
 <link rel="manifest" href="/assets/favicon/site.webmanifest">`;
 
-const COMMON_SCRIPTS = `
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097329174824434" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>
+const GA_ID = process.env.GA_ID ?? 'G-1RPVDNM9XX';
+const GA_SCRIPTS = GA_ID
+  ? `
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}');
-</script>`;
+gtag('config', '${GA_ID}');
+window.__GA_ID__ = '${GA_ID}';
+</script>`
+  : '';
+const COMMON_SCRIPTS = `
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097329174824434" crossorigin="anonymous"></script>${GA_SCRIPTS}`;
 
 function head(route: RouteDef): string {
   const canonical = SITE_URL + route.path;
@@ -77,28 +83,62 @@ function head(route: RouteDef): string {
   return `${base}
 <meta name="twitter:site" content="@codehex">
 <meta property="og:type" content="article">
+<meta property="og:title" content="${esc(route.title)}">
+<meta property="og:description" content="${esc(route.description)}">
+<meta property="og:url" content="${canonical}">
 <meta name="msapplication-TileColor" content="#da532c">
 <meta name="theme-color" content="#ffffff">${FAVICON_LINKS}${COMMON_SCRIPTS}`;
 }
 
-function shell(route: RouteDef, bodyHtml: string, props?: unknown): string {
+const BUILD_YEAR = new Date().getFullYear();
+
+function shell(
+  route: RouteDef,
+  bodyHtml: string,
+  props?: unknown,
+  styleTags = '',
+): string {
   const propsScript =
     props === undefined
       ? ''
       : `\n<script type="application/json" id="__PAGE_PROPS__">${JSON.stringify(props).replaceAll('<', '\\u003c')}</script>`;
   return `<!doctype html>
 <html lang="ja">
-<head>${head(route)}
+<head>${head(route)}${styleTags}
 </head>
 <body>
-<div id="root">${bodyHtml}</div>${propsScript}
+<div id="root" data-route="${route.path}">${bodyHtml}</div>${propsScript}
+<script>window.__BUILD_YEAR__ = ${BUILD_YEAR};</script>
 <script type="module" src="/assets/client.js"></script>
 </body>
 </html>
 `;
 }
 
+interface GCPRoleShape {
+  permissions: unknown;
+  en?: unknown;
+}
+
 // GCP roles data: fetch fresh at build time, fall back to data/roles.json.
+// The payload shape is validated before use: a malformed entry must fall
+// back to the snapshot instead of failing the page render mid-build.
+function validateRoles(data: unknown): boolean {
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    return false;
+  }
+  const values = Object.values(data as Record<string, GCPRoleShape>);
+  if (values.length === 0) return false;
+  return values.every(
+    (v) =>
+      v !== null &&
+      typeof v === 'object' &&
+      Array.isArray(v.permissions) &&
+      v.en !== null &&
+      typeof v.en === 'object',
+  );
+}
+
 async function loadRoles(): Promise<unknown> {
   const fallbackPath = path.join(root, 'data/roles.json');
   try {
@@ -108,8 +148,8 @@ async function loadRoles(): Promise<unknown> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     const data: unknown = JSON.parse(text);
-    if (data === null || typeof data !== 'object' || Array.isArray(data)) {
-      throw new Error('roles data is not an object');
+    if (!validateRoles(data)) {
+      throw new Error('roles data has an unexpected shape');
     }
     if (process.env.UPDATE_ROLES) {
       await writeFile(fallbackPath, text);
@@ -120,7 +160,11 @@ async function loadRoles(): Promise<unknown> {
     console.warn(
       `roles fetch failed (${(err as Error).message}); using committed copy`,
     );
-    return JSON.parse(await readFile(fallbackPath, 'utf8'));
+    const fallback: unknown = JSON.parse(await readFile(fallbackPath, 'utf8'));
+    if (!validateRoles(fallback)) {
+      throw new Error('committed roles snapshot has an unexpected shape');
+    }
+    return fallback;
   }
 }
 
@@ -132,8 +176,15 @@ async function main() {
     const props =
       route.kind === 'gcp' ? { jsonPayload: roles } : undefined;
     app.get(route.path, (c) => {
-      const body = renderToString(createElement(route.Component, props ?? {}));
-      return c.html(shell(route, body, props));
+      const registry = createStyleRegistry();
+      const body = renderToString(
+        <StyleRegistry registry={registry}>
+          {createElement(route.Component, props ?? {})}
+        </StyleRegistry>,
+      );
+      const styleTags = renderToString(<>{registry.styles()}</>);
+      registry.flush();
+      return c.html(shell(route, body, props, styleTags));
     });
   }
 
@@ -148,6 +199,15 @@ async function main() {
   const result = await toSSG(app, fsModule, { dir: outDir });
   if (!result.success) {
     throw new Error(`SSG failed: ${result.error}`);
+  }
+  for (const route of routes) {
+    const file =
+      route.path === '/'
+        ? path.join(outDir, 'index.html')
+        : path.join(outDir, route.path, 'index.html');
+    if (!existsSync(file)) {
+      throw new Error(`SSG did not generate ${route.path} (${file})`);
+    }
   }
 
   // 404 page (not a route; GitHub Pages serves it for unknown paths).
