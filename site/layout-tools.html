@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@codehex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://codehex.dev/assets/images/serverless-tools-ogp.png">
+<link rel="icon" href="/assets/favicon/favicon.ico">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097329174824434" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ga_id}}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '{{ga_id}}');
+</script>
+{{head}}
+</head>
+<body class="tools-body">
+<div class="tools-page">
+<nav class="tools-nav">
+  <div class="tools-nav-inner">
+    <a class="tools-brand" href="/tools/">
+      <svg xmlns="http://www.w3.org/2000/svg" class="tools-logo" fill="none" stroke="url(#grad1)" stroke-width="2" viewBox="0 0 24 24"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#9061f9;stop-opacity:1"></stop><stop offset="100%" style="stop-color:#e74694;stop-opacity:1"></stop></linearGradient></defs><path stroke-linecap="round" stroke-linejoin="round" d="M11 15H6l7-14v8h5l-7 14v-8Z"></path></svg>
+      <span class="tools-brand-text">Serverless Tools</span>
+    </a>
+  </div>
+</nav>
+<main class="tools-main">
+  <div class="tools-content">
+    <header class="tools-header">
+      <h1 class="tools-title">{{page_title}}</h1>
+      <h2 class="tools-subtitle">{{description}}</h2>
+    </header>
+{{content}}
+  </div>
+</main>
+<footer class="tools-footer">
+  <div class="tools-footer-inner">
+    <div class="tools-footer-brand">
+      <span class="tools-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" class="tools-logo" fill="none" stroke="url(#grad1)" stroke-width="2" viewBox="0 0 24 24"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#9061f9;stop-opacity:1"></stop><stop offset="100%" style="stop-color:#e74694;stop-opacity:1"></stop></linearGradient></defs><path stroke-linecap="round" stroke-linejoin="round" d="M11 15H6l7-14v8h5l-7 14v-8Z"></path></svg>
+        <span class="tools-brand-text">Serverless Tools</span>
+      </span>
+      <span class="tools-footer-sub">Server-independent web tools powered by Web Standard APIs.</span>
+    </div>
+    <div class="tools-footer-meta">
+      <span>© {{year}} Serverless Tools</span>
+      <a class="tools-footer-author" href="/">made by @codehex</a>
+    </div>
+  </div>
+</footer>
+</div>
+{{scripts}}
+</body>
+</html>

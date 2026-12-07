@@ -1,0 +1,112 @@
+/* Global styles for codehex.dev (replaces globals.css + styled-jsx blocks). */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu,
+    Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  background-color: #fff;
+  color: #000;
+  font-size: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body > .page,
+.page-main {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: #0652dd;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+li a {
+  line-height: 1.8;
+}
+
+@media (min-width: 60em) {
+  li a {
+    line-height: 1.2;
+  }
+}
+
+/* Home page */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee h1 {
+  white-space: nowrap;
+  padding-left: 100%;
+  display: inline-block;
+  animation: marquee 6s linear 0s infinite;
+  font-size: 1.875rem;
+  font-weight: 700;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  margin: 0;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0%);
+  }
+  100% {
+    transform: translate(-100%);
+  }
+}
+
+.codehex-home,
+.codehex-unknown {
+  margin-left: 20px;
+}
+
+.codehex-home p {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin: 0;
+}
+
+ul.list-disc {
+  list-style-type: disc;
+  padding-left: 2rem;
+  margin: 0;
+}
+
+/* Alpaca (CodeHex) SVG */
+.alpaca.shake:hover {
+  animation: shake 0.5s linear 0s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  margin: 0;
+}

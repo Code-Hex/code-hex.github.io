@@ -1,0 +1,450 @@
+/* Serverless Tools styles (replaces the Tailwind utilities used by the old tools pages). */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.dropzone:focus-within label {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+.tools-body {
+  background: #111827;
+  font-size: 16px;
+}
+
+.tools-page {
+  background: #111827;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.tools-page a {
+  color: inherit;
+}
+
+.tools-nav {
+  background: #1f2937;
+  color: #38bdf8;
+}
+
+.tools-nav-inner {
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  height: 4rem;
+}
+
+.tools-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.tools-brand:hover {
+  text-decoration: none;
+}
+
+.tools-logo {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.tools-brand-text {
+  background: linear-gradient(to right, #bfdbfe, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tools-main {
+  flex-grow: 1;
+  padding: 0 1rem;
+  margin-bottom: auto;
+}
+
+@media (min-width: 640px) {
+  .tools-main { padding: 0 1.5rem; }
+}
+@media (min-width: 768px) {
+  .tools-main { padding: 0 2rem; }
+}
+
+.tools-content {
+  max-width: 48rem;
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 1280px) {
+  .tools-content {
+    max-width: none;
+    margin-right: 15.5rem;
+    padding-right: 4rem;
+  }
+}
+
+.tools-header {
+  margin-bottom: 1rem;
+}
+
+.tools-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .tools-title { font-size: 1.875rem; }
+}
+
+.tools-subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.tools-footer {
+  border-top: 1px solid #475569;
+  color: #cbd5e1;
+  margin-top: 1.5rem;
+}
+
+.tools-footer-inner {
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tools-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.tools-footer-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.tools-footer-author {
+  text-decoration: underline;
+}
+
+.card {
+  padding: 1rem;
+  background: #1e293b;
+  border-radius: 0.375rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stack-xl {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.row-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tool-label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.textarea-wrap {
+  position: relative;
+}
+
+.textarea-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.textarea-actions-inner {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 0.375rem;
+  display: flex;
+}
+
+.icon-btn {
+  background: rgba(0, 0, 0, 0);
+  border: 0;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.icon-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-btn .icon-check {
+  color: #86efac;
+  display: none;
+}
+
+.icon-btn.copied .icon-check { display: block; }
+.icon-btn.copied .icon-copy { display: none; }
+
+textarea.tool-area {
+  display: flex;
+  padding: 0.625rem;
+  width: 100%;
+  height: 10rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-radius: 0.5rem;
+  background: #374151;
+  border: 1px solid #4b5563;
+  color: #fff;
+  resize: vertical;
+}
+
+textarea.tool-area::placeholder {
+  color: #9ca3af;
+}
+
+textarea.tool-area:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.pulse-box {
+  border-radius: 0.5rem;
+  background: #374151;
+  width: 100%;
+  height: 160px;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Segmented control (tabs and radio groups in the old UI) */
+.seg {
+  display: flex;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(249, 250, 251, 0.1);
+  padding: 0;
+}
+
+.seg button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: #dbeafe;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.seg button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.seg button.active {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.seg button .seg-check {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.seg button.active .seg-check {
+  display: block;
+}
+
+.radio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tab-panels {
+  margin-top: 2rem;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Select (replaces the headlessui Listbox) */
+.tool-select-wrap {
+  width: 14rem;
+}
+
+.tool-select {
+  width: 100%;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  color: #111827;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  text-align: left;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.tool-btn {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0;
+  background: rgba(249, 250, 251, 0.1);
+  color: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  background: #334155;
+}
+
+.result-block {
+  border-top: 1px solid #334155;
+  padding-top: 1rem;
+}
+
+.dropzone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.dropzone label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 16rem;
+  background: #1f2937;
+  border-radius: 0.5rem;
+  border: 2px dashed #4b5563;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dropzone label:hover,
+.dropzone.drag-active label {
+  background: #374151;
+}
+
+.dropzone svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.dropzone .dz-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.dropzone .dz-sub {
+  font-size: 0.75rem;
+}
+
+.tools-lead {
+  line-height: 1.5rem;
+  margin-top: 1rem;
+}
+
+.tools-lead .hl {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #ec4899;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+
+.tools-h3 {
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 1rem 0;
+  margin: 0;
+}
+
+ul.tools-list {
+  list-style-type: disc;
+  margin: 0 0 0 1.5rem;
+  padding: 0;
+}
+
+ul.tools-list a {
+  text-decoration: underline;
+  color: #e2e8f0;
+}
+
+.underline {
+  text-decoration: underline;
+}

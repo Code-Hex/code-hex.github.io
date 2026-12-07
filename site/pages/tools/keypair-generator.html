@@ -1,0 +1,93 @@
+---
+title: Private Key & Public Key Generator
+description: A tool to generate public key and private key pair. Supported Elliptic-curve-based algorithm and RSA-based algorithm.
+layout: tools
+scripts: /assets/js/tools-common.js, /assets/js/keypair-tool.js
+---
+<div class="card">
+  <div class="stack">
+    <div class="row-end">
+      <div class="tool-select-wrap">
+        <select id="mode" class="tool-select" aria-label="Key type">
+          <option value="RSA-based" selected>RSA</option>
+          <option value="elliptic-curve-based">Elliptic-curve</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stack">
+      <p id="mode-description" style="margin:0"></p>
+
+      <div id="rsa-options" class="stack-lg">
+        <div class="radio-block">
+          <span>Algorithm</span>
+          <div class="seg" id="rsa-algorithm">
+            <button type="button" data-value="RSASSA-PKCS1-v1_5" class="active">RSASSA-PKCS1-v1_5</button>
+            <button type="button" data-value="RSA-PSS">RSA-PSS</button>
+            <button type="button" data-value="RSA-OAEP">RSA-OAEP</button>
+          </div>
+        </div>
+        <div class="radio-block">
+          <span>Hash Algorithm</span>
+          <div class="seg" id="rsa-hash">
+            <button type="button" data-value="SHA-1">SHA-1</button>
+            <button type="button" data-value="SHA-256" class="active">SHA-256</button>
+            <button type="button" data-value="SHA-384">SHA-384</button>
+            <button type="button" data-value="SHA-512">SHA-512</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ec-options" class="stack-lg" hidden>
+        <div class="radio-block">
+          <span>Algorithm</span>
+          <div class="seg" id="ec-algorithm">
+            <button type="button" data-value="ECDSA" class="active">ECDSA</button>
+            <button type="button" data-value="ECDH">ECDH</button>
+          </div>
+        </div>
+        <div class="radio-block">
+          <span>Elliptic Curve</span>
+          <div class="seg" id="ec-curve">
+            <button type="button" data-value="P-256" class="active">P-256</button>
+            <button type="button" data-value="P-384">P-384</button>
+            <button type="button" data-value="P-521">P-521</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="radio-block">
+        <span>Export Format</span>
+        <div class="seg" id="export-format">
+          <button type="button" data-value="pem" class="active">PEM</button>
+          <button type="button" data-value="jwk">JSON Web Key</button>
+        </div>
+      </div>
+
+      <div class="stack-xl result-block">
+        <div class="field">
+          <label class="tool-label" for="private-key">Private Key</label>
+          <div class="textarea-wrap">
+            <div class="textarea-actions"><div class="textarea-actions-inner">
+              <button type="button" class="icon-btn copy-btn" data-target="private-key" aria-label="Copy private key"></button>
+              <button type="button" class="icon-btn download-btn" id="private-download" data-target="private-key" data-filename="private-key.pem" aria-label="Download private key"></button>
+            </div></div>
+            <textarea id="private-key" class="tool-area" placeholder="Private Key goes here" readonly></textarea>
+            <div class="pulse-box" id="private-pulse" hidden></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="tool-label" for="public-key">Public Key</label>
+          <div class="textarea-wrap">
+            <div class="textarea-actions"><div class="textarea-actions-inner">
+              <button type="button" class="icon-btn copy-btn" data-target="public-key" aria-label="Copy public key"></button>
+              <button type="button" class="icon-btn download-btn" id="public-download" data-target="public-key" data-filename="public-key.pem" aria-label="Download public key"></button>
+            </div></div>
+            <textarea id="public-key" class="tool-area" placeholder="Public Key goes here" readonly></textarea>
+            <div class="pulse-box" id="public-pulse" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

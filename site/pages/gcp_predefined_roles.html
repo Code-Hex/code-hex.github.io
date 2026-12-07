@@ -1,0 +1,46 @@
+---
+title: GCP Predefined Roles Finder - codehex.dev
+description: You can look for Predefined Roles in GCP. Search in any language you enter - GCP Predefined Roles Finder - codehex.dev
+layout: bare
+prerender: roles
+head: <link rel="dns-prefetch" href="https://cloud.google.com"><link rel="stylesheet" href="/assets/css/gcp.css"><meta property="og:site_name" content="codehex.dev"><meta property="og:type" content="website"><meta property="og:title" content="GCP Predefined Roles Finder - codehex.dev"><meta property="og:url" content="https://codehex.dev/gcp_predefined_roles/"><meta property="og:description" content="You can look for Predefined Roles in GCP. Search in any language you enter - GCP Predefined Roles Finder - codehex.dev"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097329174824434" crossorigin="anonymous"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-1RPVDNM9XX"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-1RPVDNM9XX');</script>
+scripts: /assets/js/gcp-roles.js
+---
+<div class="gcp-page">
+  <div style="padding-bottom:1rem">
+    <div class="gcp-filter">
+      <div class="gcp-filter-head">
+        <a class="gcp-filter-title" href="https://cloud.google.com/iam/docs/understanding-roles#predefined_roles">
+          <img alt="GCP Logo" src="https://lh3.googleusercontent.com/VEnnK2SyklusfxZ3dIYjlQH3xSwK2BFSJ69TFQ9g8HjM6m3CouRlTia5FW3z3GS0x83WC9TylZCaA9Jf_2kmr7mXxI9_HYLZTFy_bg">
+          <h1>GCP Predefined Roles Finder</h1>
+        </a>
+        <div class="gcp-locale">
+          <select id="locale" aria-label="Language">
+            <option value="en" selected>English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+      <div class="gcp-search">
+        <input id="search" type="text" placeholder="Search" role="search">
+        <div class="gcp-count">
+          <span class="gcp-count-num" id="result-num">{{roles_count}}</span>
+          <span class="gcp-count-label">results</span>
+        </div>
+      </div>
+    </div>
+    <div class="gcp-results-wrap">
+      <div class="gcp-results">
+        <div class="gcp-loading" id="loading" hidden>
+          <svg class="gcp-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle style="opacity:.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path style="opacity:.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        </div>
+        <table id="results-table">
+          <thead>
+            <tr><th>Role</th><th>Permissions</th></tr>
+          </thead>
+          <tbody id="results-body">{{roles_rows}}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

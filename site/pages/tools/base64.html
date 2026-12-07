@@ -1,0 +1,83 @@
+---
+title: Base64 encoder & decoder
+description: A tool for encoding text or binary data like images to base64 and vice versa
+layout: tools
+scripts: /assets/js/tools-common.js, /assets/js/base64-tool.js
+---
+<div class="card">
+  <div class="stack">
+    <div class="row-end">
+      <div class="tool-select-wrap">
+        <select id="mode" class="tool-select" aria-label="Base64 mode">
+          <option value="encode" selected>Base64 encode</option>
+          <option value="decode">Base64 decode</option>
+          <option value="url_encode">Base64 URL encode</option>
+          <option value="url_decode">Base64 URL decode</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="source-tabs-block">
+      <div class="seg" id="source-tabs" role="tablist">
+        <button type="button" data-value="text" class="active" role="tab">UTF-8 Text</button>
+        <button type="button" data-value="file" role="tab">File Upload</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel" id="panel-text">
+          <div class="field">
+            <label class="tool-label" id="source-label" for="source-text">Encode a UTF-8 text to Base64 as you type or paste</label>
+            <textarea id="source-text" class="tool-area" placeholder="Type (or paste) here..."></textarea>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-file" hidden>
+          <div class="dropzone" id="dropzone">
+            <label for="source-file">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z"></path><path d="M9 13h2v5a1 1 0 11-2 0v-5z"></path></svg>
+              <p class="dz-title" id="dz-title">Click to upload or drag and drop</p>
+              <p class="dz-sub">PNG, JPG or GIF</p>
+            </label>
+            <input id="source-file" class="visually-hidden" type="file" accept=".png,.gif,.jpeg,.jpg,image/*">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-text-block" class="field">
+      <label class="tool-label" for="result-text">Result</label>
+      <div class="textarea-wrap">
+        <div class="textarea-actions"><div class="textarea-actions-inner">
+          <button type="button" class="icon-btn copy-btn" data-target="result-text" aria-label="Copy result"></button>
+        </div></div>
+        <textarea id="result-text" class="tool-area" placeholder="Result goes here" readonly></textarea>
+      </div>
+    </div>
+
+    <div id="result-tabs-block" hidden>
+      <div class="seg" id="dest-tabs" role="tablist">
+        <button type="button" data-value="text" class="active" role="tab">UTF-8</button>
+        <button type="button" data-value="jpg" role="tab">JPG</button>
+        <button type="button" data-value="png" role="tab">PNG</button>
+        <button type="button" data-value="gif" role="tab">GIF</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel" id="dest-panel-text">
+          <div class="field">
+            <label class="tool-label" for="result-decode-text">Result</label>
+            <div class="textarea-wrap">
+              <div class="textarea-actions"><div class="textarea-actions-inner">
+                <button type="button" class="icon-btn copy-btn" data-target="result-decode-text" aria-label="Copy result"></button>
+              </div></div>
+              <textarea id="result-decode-text" class="tool-area" placeholder="Result goes here" readonly></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="dest-panel-image" hidden>
+          <div class="field">
+            <span class="tool-label">Result</span>
+            <div><img id="result-image" alt="result is displayed as date uri"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

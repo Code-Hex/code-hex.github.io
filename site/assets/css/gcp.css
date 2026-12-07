@@ -1,0 +1,188 @@
+/* GCP Predefined Roles Finder (replaces the Tailwind utilities used by the old page). */
+.gcp-page {
+  background: #d1d5db;
+  width: 100%;
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+.gcp-page a {
+  color: #2563eb;
+}
+
+.gcp-filter {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .gcp-filter { flex-direction: row; }
+}
+
+.gcp-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.gcp-filter-title {
+  padding: 1rem 0 1rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gcp-filter-title:hover {
+  text-decoration: underline;
+}
+
+.gcp-filter-title img {
+  height: 1.5rem;
+}
+
+.gcp-filter-title h1 {
+  white-space: nowrap;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.gcp-locale {
+  position: relative;
+  color: #374151;
+}
+
+.gcp-locale select {
+  appearance: none;
+  padding: 0 2rem 0 1rem;
+  display: block;
+  background: transparent;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.gcp-locale select:focus {
+  outline: none;
+}
+
+.gcp-search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.gcp-search input {
+  width: 100%;
+  padding: 1rem;
+  line-height: 1.25;
+  border: 0;
+  font-size: 1rem;
+}
+
+.gcp-search input:focus {
+  outline: none;
+}
+
+.gcp-count {
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gcp-count-num {
+  color: #db2777;
+}
+
+.gcp-count-label {
+  color: #4b5563;
+}
+
+.gcp-results-wrap {
+  padding: 1rem 0;
+}
+
+.gcp-results {
+  background: #fff;
+  overflow-x: auto;
+  height: 100vh;
+}
+
+.gcp-results table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.gcp-results thead {
+  background: #f3f4f6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.gcp-results th {
+  text-align: left;
+  color: #6b7280;
+  padding: 1rem;
+  font-weight: 500;
+}
+
+.gcp-results td {
+  padding: 0 1rem;
+  vertical-align: top;
+}
+
+.gcp-results tr.role-row {
+  border-bottom: 1px solid #d1d5db;
+}
+
+.gcp-role-head {
+  position: sticky;
+  top: 3.5rem;
+  padding: 1rem 0;
+}
+
+.gcp-role-title {
+  font-weight: 700;
+  margin: 0;
+}
+
+.gcp-role-name {
+  color: #db2777;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0;
+  word-break: break-all;
+}
+
+.gcp-role-desc {
+  padding: 0.5rem 0;
+  margin: 0;
+}
+
+.gcp-perms {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.gcp-loading {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.gcp-spinner {
+  animation: spin 1s linear infinite;
+  height: 2.5rem;
+  width: 2.5rem;
+  color: #6366f1;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

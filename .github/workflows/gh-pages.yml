@@ -13,10 +13,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build
+          node-version: 20
+      - run: node build.mjs
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:

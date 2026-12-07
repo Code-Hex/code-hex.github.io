@@ -1,0 +1,32 @@
+---
+title: URL encoder & decoder
+description: A tool for URL encoding text and vice versa
+layout: tools
+scripts: /assets/js/tools-common.js, /assets/js/url-tool.js
+---
+<div class="card">
+  <div class="stack">
+    <div class="radio-block">
+      <span>What do you want?</span>
+      <div class="seg" id="mode-seg">
+        <button type="button" data-value="encode" class="active">URL Encode <svg class="seg-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></button>
+        <button type="button" data-value="decode">URL Decode <svg class="seg-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></button>
+      </div>
+    </div>
+    <div class="stack-xl result-block">
+      <div class="field">
+        <label class="tool-label" for="enter-text">Enter text</label>
+        <textarea id="enter-text" class="tool-area" placeholder="Enter text"></textarea>
+      </div>
+      <div class="field">
+        <label class="tool-label" for="result-text">Result</label>
+        <div class="textarea-wrap">
+          <div class="textarea-actions"><div class="textarea-actions-inner">
+            <button type="button" class="icon-btn copy-btn" data-target="result-text" aria-label="Copy result"></button>
+          </div></div>
+          <textarea id="result-text" class="tool-area" placeholder="Result goes here" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
