@@ -4,14 +4,14 @@ export const decodeBase64Url = (str: string): Uint8Array => {
   );
 };
 
-export const encodeBase64Url = (buf: ArrayBufferLike): string =>
+export const encodeBase64Url = (buf: ArrayBuffer | Uint8Array): string =>
   encodeBase64(buf).replace(/\/|\+/g, (m) => ({ '/': '_', '+': '-' })[m] ?? m);
 
 // This approach is written in MDN.
 // btoa does not support utf-8 characters. So we need a little bit hack.
-export const encodeBase64 = (buf: ArrayBufferLike): string => {
+export const encodeBase64 = (buf: ArrayBuffer | Uint8Array): string => {
   let binary = '';
-  const bytes = new Uint8Array(buf);
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   for (let i = 0; i < bytes.byteLength; i++) {
     binary += String.fromCharCode(bytes[i]);
   }

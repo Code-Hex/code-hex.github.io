@@ -68,10 +68,6 @@ export default function Home() {
               title: 'Serverless Tools',
             },
             {
-              href: '/slack_invitation',
-              title: 'Join code-hex workspace on Slack!',
-            },
-            {
               href: '/stylish',
               title: 'My Stylish Page （工事中）',
             },

@@ -1,4 +1,3 @@
-import NextLink from 'next/link';
 import { useCallback, ReactNode, FC } from 'react';
 import { event } from '~/lib/gtag';
 
@@ -19,7 +18,7 @@ const Link = ({ children, href, className, ariaLabel, gaLabel }: LinkProps) => {
     });
   }, [gaLabel]);
   return (
-    <NextLink
+    <a
       role="link"
       className={className}
       aria-label={ariaLabel}
@@ -27,7 +26,7 @@ const Link = ({ children, href, className, ariaLabel, gaLabel }: LinkProps) => {
       href={href}
     >
       {children}
-    </NextLink>
+    </a>
   );
 };
 
