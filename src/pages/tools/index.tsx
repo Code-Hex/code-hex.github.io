@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ToolsContentLayout } from '~/components/tools/tools';
 
 const IndexPage = () => {
@@ -40,7 +39,7 @@ const IndexPage = () => {
           },
         ].map((v) => (
           <li key={v.title} className="underline">
-            <Link href={`/tools${v.href}`}>{v.title}</Link>
+            <a href={`/tools${v.href}/`}>{v.title}</a>
           </li>
         ))}
       </ul>

@@ -26,9 +26,6 @@ import {
   TabPanel,
   TabPanels,
 } from '@headlessui/react';
-import Link from 'next/link';
-import NextHeadSeo from 'next-head-seo';
-import { useRouter } from 'next/router';
 
 export const ToolsLogo: FC<{ className: string }> = ({ className }) => (
   <svg
@@ -74,7 +71,7 @@ export const ToolsNavigationHeader: FC<{ mainTitle: string }> = ({
         <div className="flex items-center justify-between h-16">
           <div className="flex-1 flex items-center sm:items-stretch sm:justify-start">
             <div className="flex-shrink-0">
-              <Link
+              <a
                 className="flex items-center font-bold text-xl space-x-2"
                 href="/tools/"
               >
@@ -82,7 +79,7 @@ export const ToolsNavigationHeader: FC<{ mainTitle: string }> = ({
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-sky-400">
                   {mainTitle}
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
           {/* <div className="hidden lg:block">Search</div> */}
@@ -205,22 +202,9 @@ export const ToolsContentLayout: FC<{
   children: ReactNode;
 }> = ({ title, subTitle, children }) => {
   const mainTitle = 'Serverless Tools';
-  const router = useRouter();
+  // Page head is rendered by the SSG shell in ssg/app.tsx.
   return (
     <>
-      <NextHeadSeo
-        title={title !== mainTitle ? `${title} - ${mainTitle}` : mainTitle}
-        description={subTitle}
-        canonical={`https://codehex.dev${router.pathname}`}
-        twitter={{
-          card: 'summary_large_image',
-          site: '@codehex',
-        }}
-        og={{
-          image: `https://codehex.dev/assets/images/serverless-tools-ogp.png`,
-          type: 'website',
-        }}
-      />
       <div className="bg-gray-900 text-slate-200 flex flex-col">
         <ToolsNavigationHeader mainTitle={mainTitle} />
         <main className="flex-grow max-w-8xl mb-auto px-4 sm:px-6 md:px-8">
@@ -237,7 +221,15 @@ export const ToolsContentLayout: FC<{
 
 const ToolsFooter: FC<{ mainTitle: string }> = ({ mainTitle }) => {
   const subTitle = 'Server-independent web tools powered by Web Standard APIs.';
-  const year = useMemo(() => new Date().getFullYear(), []);
+  // Use the build year embedded by the SSG shell for the first render so the
+  // hydrated markup matches the server-rendered one.
+  const year = useMemo(
+    () =>
+      typeof window !== 'undefined' && window.__BUILD_YEAR__
+        ? window.__BUILD_YEAR__
+        : new Date().getFullYear(),
+    [],
+  );
   return (
     <footer className="border-t border-slate-600 text-slate-300 mt-6">
       <div className="px-4 py-6 flex flex-col space-y-2">
@@ -254,11 +246,11 @@ const ToolsFooter: FC<{ mainTitle: string }> = ({ mainTitle }) => {
           <span className="text-sm">
             © {year} {mainTitle}
           </span>
-          <Link href="/">
+          <a href="/">
             <span className="underline cursor-[_pointer]">
               made by @codehex
             </span>
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

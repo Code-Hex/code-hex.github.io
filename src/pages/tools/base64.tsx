@@ -204,7 +204,7 @@ const DecodeBase64DestImage = (mime: string): FC<DecodeBase64DestProps> => {
           Result
         </label>
         <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* eslint-disable-next-line */}
           <img
             alt="result is displayed as date uri"
             src={`data:${mime};base64,${source}`}

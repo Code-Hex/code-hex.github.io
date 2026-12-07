@@ -1,7 +1,7 @@
-import { useRouter } from 'next/router';
-import { useEffect } from 'react';
-
-export const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || '';
+// The SSG shell sets window.__GA_ID__ when analytics is enabled for the
+// build (GA_ID env var; empty disables it). Without it, events are dropped.
+export const gaId: string =
+  typeof window !== 'undefined' ? (window.__GA_ID__ ?? '') : '';
 
 export type Event = {
   action: string;
@@ -26,24 +26,4 @@ export const event = ({ action, category, label }: Event) => {
     event_category: category,
     event_label: label ? JSON.stringify(label) : undefined,
   });
-};
-
-// _app.tsx で読み込む
-export const usePageView = () => {
-  const router = useRouter();
-
-  useEffect(() => {
-    if (gaId === '') {
-      return;
-    }
-
-    const handleRouteChange = (path: string) => {
-      pageview(path);
-    };
-
-    router.events.on('routeChangeComplete', handleRouteChange);
-    return () => {
-      router.events.off('routeChangeComplete', handleRouteChange);
-    };
-  }, [router.events]);
 };

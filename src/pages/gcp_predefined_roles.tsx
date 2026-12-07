@@ -1,6 +1,4 @@
 import { SelectorIcon } from '@heroicons/react/solid';
-import { InferGetStaticPropsType, GetStaticPropsContext, NextPage } from 'next';
-import Head from 'next/head';
 import {
   Dispatch,
   memo,
@@ -12,7 +10,9 @@ import {
 } from 'react';
 import Fuse from 'fuse.js';
 
-type Props = InferGetStaticPropsType<typeof getStaticProps>;
+export interface GCPRolesPageProps {
+  jsonPayload: GCPRoles;
+}
 
 interface GCPRoles {
   [roleName: string]: GCPRole;
@@ -85,19 +85,6 @@ const Loading = () => (
   </svg>
 );
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const getStaticProps = async (_: GetStaticPropsContext) => {
-  const url =
-    'https://gist.githubusercontent.com/Code-Hex/b653ac81786e7117a63b2f13f1f11035/raw/0a33d60c4596b56cd52a27733a4f82645346584a/roles.json';
-  const response = await fetch(url);
-  const rawPayload = await response.text();
-  return {
-    props: {
-      jsonPayload: JSON.parse(rawPayload) as GCPRoles,
-    },
-  };
-};
-
 type locale = 'en' | 'ja';
 
 const locales: { [lang: string]: locale } = {
@@ -106,10 +93,8 @@ const locales: { [lang: string]: locale } = {
 };
 
 const appName = 'GCP Predefined Roles Finder';
-const title = `${appName} - codehex.dev`;
-const description = `You can look for Predefined Roles in GCP. Search in any language you enter - ${appName} - codehex.dev`;
 
-const GCPRolesPage: NextPage<Props> = ({ jsonPayload }) => {
+const GCPRolesPage = ({ jsonPayload }: GCPRolesPageProps) => {
   const [currentLocale, setCurrentLocale] = useState<locale>('en');
   const roles = useMemo(() => Object.values(jsonPayload), [jsonPayload]);
   const options = useMemo(
@@ -129,20 +114,6 @@ const GCPRolesPage: NextPage<Props> = ({ jsonPayload }) => {
 
   return (
     <>
-      <Head>
-        <meta charSet="utf-8" />
-        <link rel="dns-prefetch" href="https://cloud.google.com" />
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta property="og:site_name" content="codehex.dev" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta
-          property="og:url"
-          content="https://codehex.dev/gcp_predefined_roles/"
-        />
-        <meta property="og:description" content={description} />
-      </Head>
       <div className="w-full h-full bg-gray-300">
         <div className="pb-4">
           <Filter
@@ -207,7 +178,7 @@ const FilterTitle = () => (
     href="https://cloud.google.com/iam/docs/understanding-roles#predefined_roles"
   >
     <span className="flex flex-row space-x-2 items-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* eslint-disable-next-line */}
       <img
         alt="GCP Logo"
         className="h-6"

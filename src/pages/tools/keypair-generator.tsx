@@ -1,13 +1,13 @@
-import dynamic from 'next/dynamic';
 import {
   Dispatch,
   FC,
   ReactChild,
   SetStateAction,
   Suspense,
+  useEffect,
   useState,
 } from 'react';
-import { SuspenseReader, wrap4Suspense } from 'src/hooks/suspense';
+import { SuspenseReader, lazy4Suspense, wrap4Suspense } from 'src/hooks/suspense';
 import {
   ToolsCard,
   ToolsContentLayout,
@@ -241,7 +241,7 @@ const GenerateRSAKeyContent = () => {
     ExportFormats[0],
   );
 
-  const keyPairReader = wrap4Suspense(
+  const keyPairReader = lazy4Suspense(() =>
     generateRSAKeyPair({
       name: algorithm.value,
       hash: hashAlgorithm.value,
@@ -310,9 +310,14 @@ const _ExportKeyResult: FC<ExportKeyResultProps> = ({
   );
 };
 
-const ExportKeyResult = dynamic(() => Promise.resolve(_ExportKeyResult), {
-  ssr: false,
-});
+// Client-only, like the old next/dynamic(..., { ssr: false }): key generation
+// needs WebCrypto, so the result renders only after mount.
+const ExportKeyResult: FC<ExportKeyResultProps> = (props) => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <LoadingKeyResult />;
+  return <_ExportKeyResult {...props} />;
+};
 
 const LoadingKeyResult = () => {
   return (
@@ -340,7 +345,7 @@ const GenerateEcKeyContent = () => {
     ExportFormats[0],
   );
 
-  const keyPairReader = wrap4Suspense(
+  const keyPairReader = lazy4Suspense(() =>
     generateECKeyPair({
       name: algorithm.value,
       namedCurve: ellipticCurve.value,

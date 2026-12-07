@@ -4,21 +4,12 @@ slack/result.json
 
 # dependencies
 node_modules
-/.pnp
-.pnp.js
 
-# testing
-/coverage
-
-# next.js
-/.next/
+# build output
 /out/
-
-# production
-/build
+/dist-ssg/
 
 # misc
-.DS_Store
 *.pem
 
 # debug
@@ -35,13 +26,5 @@ yarn-error.log*
 # vercel
 .vercel
 
-# next-mdx-enhanced
-.mdx-data
-
 # wasm
 public/wasm/esbuild.wasm
-
-# sitemap
-public/robots.txt
-public/sitemap.xml
-public/sitemap-0.xml

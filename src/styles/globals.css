@@ -19,9 +19,9 @@ body {
 html,
 body,
 body > div:first-child,
-div#__next,
-div#__next > div,
-div#__next > div > div {
+div#root,
+div#root > div,
+div#root > div > div {
   min-height: 100vh;
 }
 
