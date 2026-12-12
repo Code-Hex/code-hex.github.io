@@ -89,6 +89,11 @@ export default function Home() {
             <a href="/takopi.html">Takopi</a>
           </li>
           <li>
+            <BlankLink href={'https://nekofes.codehex.dev/'}>
+              NEKO RAVE
+            </BlankLink>
+          </li>
+          <li>
             <BlankLink
               href={
                 'https://docs.google.com/spreadsheets/d/17_8cvRg7YFruqvayDgLY22aFZm_woGt7TkWbPlhopnQ/edit#gid=0'
