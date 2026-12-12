@@ -48,6 +48,12 @@ export default function Home() {
                 blog.codehex.dev
               </BlankLink>
             </>,
+            <>
+              Buy Me a Coffee:{' '}
+              <BlankLink href={'https://buymeacoffee.com/codehex'}>
+                codehex
+              </BlankLink>
+            </>,
           ].map((v, i) => (
             <li key={`sns-${i}`}>{v}</li>
           ))}
@@ -81,6 +87,11 @@ export default function Home() {
           </li>
           <li>
             <a href="/takopi.html">Takopi</a>
+          </li>
+          <li>
+            <BlankLink href={'https://nekofes.codehex.dev/'}>
+              NEKO RAVE
+            </BlankLink>
           </li>
           <li>
             <BlankLink
