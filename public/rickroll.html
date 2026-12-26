@@ -26,9 +26,11 @@
 <body>
 <main>
 <h1>YOU GOT RICKROLLED!</h1>
-<p class="tagline">A music video that plays inside Super Mario Bros., sung by the game itself</p>
+<p class="tagline">A music video streamed into Super Mario Bros. through its controller ports — player program included</p>
 
-<p>This is a TV-size cut of “Never Gonna Give You Up” that plays inside the original, unmodified game. Mario runs to the Warp Zone, steps into the pipe marked 9 — and World 9-1 turns into the video. When the song ends, the game lands in World 8-4 eleven frames before the axe and finishes the ending by itself. Everything new arrives through the two controller ports.</p>
+<p>This is a TV-size cut of “Never Gonna Give You Up” that plays inside the original, unmodified game. In World 1-2, the screen switches to a custom Warp Zone with a pipe marked 9. A “WORLD 9-1” title card appears, and the music video starts. When the song ends, the game lands in World 8-4 eleven frames before the axe and finishes the ending by itself. Everything new arrives through the two controller ports.</p>
+
+<p>The trick is arbitrary code execution (ACE). A glitch in World 1-2 lets the NES run a small player program sent through the controller ports. It runs in RAM and draws the custom Warp Zone, the title card and the video. The cartridge ROM stays unchanged.</p>
 
 <figure>
 <video controls preload="metadata" src="https://pub-59990dab089e488b9f89db1cd9cbcc12.r2.dev/rickroll/rickroll.mp4"></video>
@@ -63,18 +65,20 @@
 
 <figure>
 <img src="https://pub-59990dab089e488b9f89db1cd9cbcc12.r2.dev/rickroll/inputs.png" alt="A chart of button presses over time. The top half, controller 1, is a dense stream almost from the start. The bottom half, controller 2, is sparser, with two dark rows.">
-<figcaption>The real inputs. Each column is a slice of the 661,928 reads of the two controllers; the darker a square, the more often that button is down. The top half is controller 1, the bottom half controller 2.</figcaption>
+<figcaption>The real inputs. Each column is a slice of the 661,928 pairs of controller states; the darker a square, the more often that button is down. The top half is controller 1, the bottom half controller 2.</figcaption>
 </figure>
 
-<p>The file holds 661,928 reads of the two controllers, one byte per controller per read, A button in the top bit. The song ends at read 659,394. The next 1,309 reads prepare the World 8-4 scene, and the last 1,225 reads are no input at all: the bridge collapsing, Bowser falling, the walk to Peach and her message are the game’s own code, running on data the controllers delivered.</p>
+<p>The file holds 661,928 pairs of controller states, one pair per latch, with one byte per controller, A button in the top bit. The song ends at pair 659,394. The next 1,309 pairs prepare the World 8-4 scene, and the last 1,225 pairs are no input at all: the bridge collapsing, Bowser falling, the walk to Peach and her message are the game’s own code, running on data the controllers delivered.</p>
 
 <p>The song is a TV-size edit, about 75.6 seconds: the intro, the first verse and the chorus of the source video, joined at 57.35 s to 192.53 s with a 60 ms crossfade where the voice and the backing overlap. All 756 frames of the video are drawn with background tiles that already exist on the cartridge, and the on-screen timer is retimed to the shorter song. The audio and the pictures were converted to controller inputs after the edit — nothing is dubbed onto the recording afterwards.</p>
 
-<p>The 8-4 scene comes from a reference run: the game state at frame 17,855, just before the axe, captured read-only and later streamed in through the pads like everything else. No save states, no CPU register or stack contents and no call into the game’s initialisation are involved. While the scene data crosses, the screen goes dark for 8 frames, about 0.13 seconds.</p>
+<p>The sound does not come from the game’s music engine. The original recording, Rick Astley’s voice included, is converted to 7-bit PCM samples and streamed in: during the song, controller 1 carries the audio data while controller 2 carries the video update commands. The player writes those samples to the NES audio register at $4011 at about 8.29 kHz, and latches the controllers 138 times per frame to keep up.</p>
+
+<p>The 8-4 scene comes from a reference run: the game state at frame 17,855, just before the axe, captured read-only and later streamed in through the pads like everything else. No save states are loaded, the reference run’s CPU registers and active call stack aren’t restored, and the game’s initialisation is never called. While the scene data crosses, the screen goes dark for 8 frames, about 0.13 seconds.</p>
 
 <h2>How it was checked</h2>
 
-<p>The recording above is from an input-only test: the unmodified <a href="https://github.com/binji/binjnes">binjnes</a> core with the ROM mapped read-only, 9,605 frames from power-on, where the front end passes the core nothing but the two controllers’ buttons — no script, no memory edits. In a separate Mesen test the run used one power-on and no mid-run resets, touched the axe once, removed the bridge 15 times and dropped Bowser once, and Peach’s five-line message matched the game’s screen memory exactly. The 1,225 frames from the first frame of 8-4 to the final screen match the corresponding frames of ordinary play, pixel for pixel in PPU output.</p>
+<p>The recording above is from an input-only test: the unmodified <a href="https://github.com/binji/binjnes">binjnes</a> core with the ROM mapped read-only, 9,605 frames from power-on, where the front end passes the core nothing but the two controllers’ buttons — no script, no memory edits. A separate Mesen test confirmed one power-on and no mid-run resets. Mario touched the axe once, the bridge-collapse sequence advanced through 15 steps, and Bowser fell once. Peach’s five-line message matched the game’s screen memory exactly. The 1,225 frames from the first frame of 8-4 to the final screen match the corresponding frames of ordinary play, pixel for pixel in PPU output.</p>
 
 <p>The full package — sources, the offline input-only replay and the build scripts — is here: <a href="https://pub-59990dab089e488b9f89db1cd9cbcc12.r2.dev/rickroll/tv-cut-tas.zip" download>tv-cut-tas.zip</a>, 3.6 MB. The ROM and the source video are not included. It hasn’t been tried on a real NES: the stream makes several updates per frame and sometimes presses opposite directions at once, so hardware playback would need a device that synchronises to the reads on both ports.</p>
 
